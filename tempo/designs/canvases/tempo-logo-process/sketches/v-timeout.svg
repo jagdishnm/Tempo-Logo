@@ -1,0 +1,19 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="512" height="512" fill="#E5E5E5"/>
+<g id="Generated icon" clip-path="url(#clip0_0_1)">
+<g id="background">
+<path id="Vector" d="M512 0H0V512H512V0Z" fill="white"/>
+</g>
+<g id="horizontal-hand">
+<path id="Vector_2" d="M85 137C110 138 131 143 151 140C178 134 197 127 224 130C254 133 277 143 306 145L410 150C424 151 433 160 432 172C431 185 421 191 407 192L279 198C259 199 245 200 229 205C213 210 200 217 186 214C174 211 165 204 151 202L85 199C78 199 74 195 74 188V149C74 141 78 137 85 137Z" fill="black"/>
+</g>
+<g id="vertical-hand">
+<path id="Vector_3" d="M230 220C230 213 235 209 242 209H264C272 209 277 214 277 222L280 288C280 297 283 302 287 300C291 297 293 287 297 279C301 270 308 268 315 272C324 277 326 288 325 301L323 326C322 344 310 355 303 370C299 379 300 395 300 408C300 416 296 420 288 420H232C224 420 220 416 220 408L221 377C221 362 213 352 207 337C201 321 202 306 210 291L226 263L230 220Z" fill="black"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_1">
+<rect width="512" height="512" fill="white"/>
+</clipPath>
+</defs>
+</svg>

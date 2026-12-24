@@ -1,0 +1,16 @@
+/* Tempo's own typefaces, as used on tempo.new */
+@import url("https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=Hedvig+Letters+Serif:opsz@12..24&family=JetBrains+Mono:wght@400;500&display=swap");
+
+.ts { font-family: "Host Grotesk", "Helvetica Neue", Helvetica, sans-serif; -webkit-font-smoothing: antialiased; position: relative; overflow: hidden; }
+.ts * { box-sizing: border-box; }
+.ts p { margin: 0; }
+.ts .serif { font-family: "Hedvig Letters Serif", Georgia, serif; letter-spacing: -0.02em; }
+.ts .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.ts .label { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+@keyframes ts-beat { 0%, 100% { filter: brightness(1); } 10% { filter: brightness(1.35); } 40% { filter: brightness(1); } }
+.ts .ts-beat { animation: ts-beat 2.4s ease-out infinite; }
+@keyframes ts-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.ts .ts-draw { stroke-dasharray: 1; animation: ts-draw 5s cubic-bezier(.7,0,.3,1) infinite alternate; }
+@keyframes ts-run { from { left: 0; } to { left: calc(100% - 16px); } }
+.ts .ts-run { animation: ts-run 1.6s cubic-bezier(.7,0,.3,1) infinite alternate; }

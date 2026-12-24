@@ -1,0 +1,28 @@
+/* Tempo's own brand typefaces, as used on tempo.new */
+@import url("https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=Hedvig+Letters+Serif:opsz@12..24&family=JetBrains+Mono:wght@400;500&display=swap");
+
+.tb {
+  --sk-bg: #F4F1EA;
+  font-family: "Host Grotesk", "Helvetica Neue", Helvetica, sans-serif;
+  color: #0E0E0E;
+  -webkit-font-smoothing: antialiased;
+}
+.tb * { box-sizing: border-box; }
+.tb .tb-display, .tb-display { font-family: "Host Grotesk", "Helvetica Neue", Helvetica, sans-serif; }
+.tb .tb-serif { font-family: "Hedvig Letters Serif", Georgia, serif; font-style: normal; font-weight: 400; letter-spacing: -0.02em; }
+.tb .tb-mono { font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; }
+.tb .tb-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #787878;
+}
+.tb p { margin: 0; }
+
+@keyframes tb-swing {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(16deg); }
+}
+.tb .tb-swing-stem {
+  transform-box: view-box;
+  transform-origin: 47px 21.5px;
+  animation: tb-swing 1.2s cubic-bezier(.45,0,.55,1) infinite;
+}

@@ -1,0 +1,92 @@
+import type { ConceptData } from "./Concept";
+import { Downbeat, DownbeatLine, Formation, FormationThree, InStroke, InStrokeFlat, Weave, WeaveRound } from "./marks4";
+
+export const concepts: ConceptData[] = [
+  {
+    no: "A1",
+    n: 1,
+    title: "The Downbeat:",
+    sub: "one gesture, everyone moves.",
+    note: "A conductor sets the tempo with four points in the air. The first, the downbeat, is the strongest: it is the moment everyone comes in together. The mark is those four beats, placed where the hand places them and sized by how hard each one lands. Designers and engineers, entering on the same beat.",
+    Mark: Downbeat,
+    Alt: DownbeatLine,
+    altNote: "Alternate: the conductor's gesture line is kept, connecting the four beats. It explains the idea faster but loses clarity below 32px.",
+    notes: [
+      { t: "Beat 1 · the downbeat", x: 106, y: 96, to: [66, 82] },
+      { t: "Beat 2 · weak", x: -6, y: 30, to: [14, 39] },
+      { t: "Beat 3 · medium", x: 106, y: 30, to: [90, 36] },
+      { t: "Beat 4 · the upbeat", x: 106, y: 8, to: [59, 14] },
+    ],
+    breakdown: [
+      ["Four‑beat formation", "One full bar. In Tempo's terms: design, build, review, ship."],
+      ["The downbeat", "The largest dot, in mint: the moment the whole team lands together."],
+      ["Stress pattern", "Strong, weak, medium, weak — the real accent pattern of 4/4 gives the mark its rhythm."],
+      ["Conductor's positions", "Down, left, right, up: the dots sit where the hand actually travels."],
+    ],
+  },
+  {
+    no: "A2",
+    n: 2,
+    title: "Warp & Weft:",
+    sub: "design woven with code.",
+    note: "A weaver bird builds with the real material, strand over strand. On a loom, vertical threads and horizontal threads pass over and under each other until they are one fabric and neither is on top. The mark is the smallest piece of that fabric — and it happens to be “#”, a sign both designers and engineers already use every day.",
+    Mark: Weave,
+    Alt: WeaveRound,
+    altNote: "Alternate: rounded strand ends. Friendlier and closer to thread, but it moves nearer to Slack's rounded hash mark, so the square‑cut version is the safer one.",
+    notes: [
+      { t: "Warp = design", x: 35, y: -4, to: [35, 7], a: "middle" },
+      { t: "Weft = code", x: -6, y: 36, to: [7, 35] },
+      { t: "Over", x: 106, y: 20, to: [66, 34] },
+      { t: "Under", x: 106, y: 66, to: [74, 66] },
+    ],
+    breakdown: [
+      ["Over and under", "Each strand passes over one and under the next. Neither discipline sits on top of the other."],
+      ["The “#”", "The frame tool in a design canvas; the hash in code. Native to both worlds."],
+      ["Weaver bird", "The brand animal: an architect that builds the real thing from the real material."],
+      ["Fabric", "The mark repeats into a pattern — a ready‑made brand texture."],
+    ],
+  },
+  {
+    no: "A3",
+    n: 3,
+    title: "In Stroke:",
+    sub: "one boat, one rhythm.",
+    note: "Seen from above, a rowing crew is a single line with oars alternating left and right, every blade at exactly the same angle. Rowers call the stroke rate the tempo. Nobody in the boat is faster than anyone else; the boat is fast because they are together. One shell, two sides, one rhythm.",
+    Mark: InStroke,
+    Alt: InStrokeFlat,
+    altNote: "Alternate: oars flattened to horizontals of different lengths. It then also reads as indented lines of code, at the cost of the sense of movement.",
+    notes: [
+      { t: "The shell = one codebase", x: 106, y: 100, to: [53, 92] },
+      { t: "Engineers' side", x: 106, y: 20, to: [86, 30] },
+      { t: "Designers' side", x: -6, y: 40, to: [14, 48] },
+      { t: "Same angle = in sync", x: -6, y: 96, to: [18, 86] },
+    ],
+    breakdown: [
+      ["The shell", "A single spine: the one product and codebase everyone is in."],
+      ["Alternating oars", "In a real crew each rower has one oar, on alternating sides — two disciplines, one boat."],
+      ["Same angle", "Every blade is parallel. Sync is shown, not described."],
+      ["Forward lean", "The swept oars point the mark in a direction."],
+    ],
+  },
+  {
+    no: "A4",
+    n: 4,
+    title: "Formation:",
+    sub: "many cursors, one direction.",
+    note: "Geese fly in a V because the flock travels further together than any bird can alone, and they take turns at the front. Seen from above, each bird has the shape of a cursor. The mark is five of them in formation — a team on one canvas, heading the same way, with whoever is leading right now picked out in mint.",
+    Mark: Formation,
+    Alt: FormationThree,
+    altNote: "Alternate: three cursors, upright. Simpler and bolder, but it loses the pointer angle and starts to read as a generic arrow.",
+    notes: [
+      { t: "The lead (rotates)", x: -6, y: 8, to: [22, 22] },
+      { t: "Bird = cursor", x: 106, y: 30, to: [62, 34] },
+      { t: "V formation", x: 106, y: 96, to: [80, 86] },
+    ],
+    breakdown: [
+      ["Five cursors", "One per letter of Tempo; a team working on the same canvas."],
+      ["The lead", "In mint. Geese rotate the lead — so do designers and engineers."],
+      ["V formation", "Moving further together than apart."],
+      ["Pointer angle", "The flock is tilted to the angle of a mouse pointer: a hand on the canvas."],
+    ],
+  },
+];

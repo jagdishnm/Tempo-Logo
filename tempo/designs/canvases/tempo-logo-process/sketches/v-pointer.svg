@@ -1,0 +1,16 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="512" height="512" fill="#E5E5E5"/>
+<g id="Generated icon" clip-path="url(#clip0_0_1)">
+<g id="background">
+<path id="Vector" d="M512 0H0V512H512V0Z" fill="white"/>
+</g>
+<g id="pointing-hand-t">
+<path id="Vector_2" d="M112 124C97 124 88 134 88 148C88 162 96 174 107 187L132 214C144 227 160 235 180 238V381C180 393 187 400 199 400H249C261 400 268 393 268 381V242C268 233 269 227 272 222C278 232 285 237 294 236C307 235 314 225 313 210C318 219 325 223 333 222C346 221 352 211 351 197C356 205 362 209 370 208C383 207 389 197 388 180H400C417 180 427 169 427 153C427 137 416 126 399 126C303 126 207 123 112 124Z" fill="black"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_1">
+<rect width="512" height="512" fill="white"/>
+</clipPath>
+</defs>
+</svg>

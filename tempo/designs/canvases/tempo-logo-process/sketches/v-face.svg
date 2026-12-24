@@ -1,0 +1,25 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="512" height="512" fill="#E5E5E5"/>
+<g id="Generated icon" clip-path="url(#clip0_0_1)">
+<g id="background">
+<path id="Vector" d="M512 0H0V512H512V0Z" fill="white"/>
+</g>
+<g id="brow-and-nose">
+<path id="Vector_2" d="M124 121C187 118 323 119 388 122C405 123 413 133 412 150C412 167 403 177 387 178L289 177L282 288C281 303 272 310 256 310C240 310 231 302 230 288L224 177L124 179C107 179 98.9998 168 99.9998 150C99.9998 132 108 122 124 121Z" fill="black"/>
+</g>
+<g id="round-eye">
+<path id="Vector_3" d="M178 211C193 210 204 221 204 236C205 251 193 263 179 263C164 264 152 253 152 238C151 223 163 212 178 211Z" fill="black"/>
+</g>
+<g id="square-eye">
+<path id="Vector_4" d="M310 214L354 215L353 259L309 258L310 214Z" fill="black"/>
+</g>
+<g id="smile">
+<path id="Vector_5" d="M202 341C219 356 237 362 256 362C276 362 294 354 310 340C316 335 324 337 328 343C332 349 330 355 325 360C307 379 282 390 256 390C229 390 204 379 187 361C181 355 181 348 186 343C190 338 197 337 202 341Z" fill="black"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_1">
+<rect width="512" height="512" fill="white"/>
+</clipPath>
+</defs>
+</svg>
