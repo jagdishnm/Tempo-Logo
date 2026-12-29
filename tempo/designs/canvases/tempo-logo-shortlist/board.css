@@ -14,3 +14,82 @@
 .ts .ts-draw { stroke-dasharray: 1; animation: ts-draw 5s cubic-bezier(.7,0,.3,1) infinite alternate; }
 @keyframes ts-run { from { left: 0; } to { left: calc(100% - 16px); } }
 .ts .ts-run { animation: ts-run 1.6s cubic-bezier(.7,0,.3,1) infinite alternate; }
+@keyframes ts-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.4px); } }
+.ts .ts-bob { animation: ts-bob 1.5s cubic-bezier(.45,0,.55,1) infinite; }
+
+/* guidelines deck: slides number themselves in order */
+.ts .pgno::before { content: counter(pg, decimal-leading-zero); }
+
+/* the logo in motion (guidelines, best five) */
+@keyframes ts-mo-left { 0%, 12% { transform: translateX(-34px); opacity: 0; } 34%, 88% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(-34px); opacity: 0; } }
+@keyframes ts-mo-right { 0%, 22% { transform: translateX(34px); opacity: 0; } 44%, 88% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(34px); opacity: 0; } }
+@keyframes ts-mo-arrive { 0% { transform: translate(-26px, -26px); opacity: 0; } 26%, 90% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(-26px, -26px); opacity: 0; } }
+@keyframes ts-mo-blink { 0%, 28% { opacity: 0; } 30%, 44% { opacity: 1; } 46%, 54% { opacity: 0; } 56%, 70% { opacity: 1; } 72%, 78% { opacity: 0; } 80%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ts-mo-fan-a { 0%, 10% { margin-left: 170px; } 40%, 88% { margin-left: 0; } 100% { margin-left: 170px; } }
+@keyframes ts-mo-fan-b { 0%, 18% { margin-left: 85px; } 48%, 88% { margin-left: 0; } 100% { margin-left: 85px; } }
+@keyframes ts-mo-wipe { 0% { width: 0; } 32%, 100% { width: 460px; } }
+@keyframes ts-mo-float { 0%, 100% { transform: translateY(8px); } 50% { transform: translateY(-8px); } }
+.ts .ts-mo-left { animation: ts-mo-left 4.5s cubic-bezier(.2,.7,.2,1) infinite; }
+.ts .ts-mo-right { animation: ts-mo-right 4.5s cubic-bezier(.2,.7,.2,1) infinite; }
+.ts .ts-mo-arrive { animation: ts-mo-arrive 4.5s cubic-bezier(.2,.7,.2,1) infinite; }
+.ts .ts-mo-blink { animation: ts-mo-blink 4.5s linear infinite; }
+.ts .ts-mo-fan-a { animation: ts-mo-fan-a 4.5s cubic-bezier(.2,.7,.2,1) infinite; }
+.ts .ts-mo-fan-b { animation: ts-mo-fan-b 4.5s cubic-bezier(.2,.7,.2,1) infinite; }
+.ts .ts-mo-wipe { animation: ts-mo-wipe 4.5s cubic-bezier(.6,0,.2,1) infinite; }
+.ts .ts-mo-float { animation: ts-mo-float 4s cubic-bezier(.45,0,.55,1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ts .ts-mo-left, .ts .ts-mo-right, .ts .ts-mo-arrive, .ts .ts-mo-blink, .ts .ts-mo-fan-a, .ts .ts-mo-fan-b, .ts .ts-mo-wipe, .ts .ts-mo-float { animation: none; }
+}
+@keyframes ts-mo-eye { 0%, 40%, 48%, 78%, 86%, 100% { transform: scaleY(1); } 44%, 82% { transform: scaleY(0.08); } }
+@keyframes ts-mo-drift { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(7px, 5px); } 62% { transform: translate(3px, -5px); } }
+.ts .ts-mo-eye { transform-box: fill-box; transform-origin: center; animation: ts-mo-eye 4.5s ease-in-out infinite; }
+.ts .ts-mo-drift { animation: ts-mo-drift 4.5s cubic-bezier(.45,0,.55,1) infinite; }
+@media (prefers-reduced-motion: reduce) { .ts .ts-mo-eye, .ts .ts-mo-drift { animation: none; } }
+
+/* the five best options: each recolours the lavender in its mark to its own palette */
+.ts.pal-salmon [fill="#B46CF8" i], .ts.pal-salmon [fill="#9B3BF6" i], .ts.pal-salmon [fill="#CD9DFA" i] { fill: #FF898C; }
+.ts.pal-salmon [fill="#6808C3" i], .ts.pal-salmon [fill="#820AF4" i] { fill: #CC5659; }
+.ts.pal-salmon [stroke="#B46CF8" i], .ts.pal-salmon [stroke="#9B3BF6" i], .ts.pal-salmon [stroke="#CD9DFA" i] { stroke: #FF898C; }
+.ts.pal-salmon [stroke="#6808C3" i], .ts.pal-salmon [stroke="#820AF4" i] { stroke: #CC5659; }
+.ts.pal-mint [fill="#B46CF8" i], .ts.pal-mint [fill="#9B3BF6" i], .ts.pal-mint [fill="#CD9DFA" i] { fill: #A5E6C4; }
+.ts.pal-mint [fill="#6808C3" i], .ts.pal-mint [fill="#820AF4" i] { fill: #2F8F6B; }
+.ts.pal-mint [stroke="#B46CF8" i], .ts.pal-mint [stroke="#9B3BF6" i], .ts.pal-mint [stroke="#CD9DFA" i] { stroke: #A5E6C4; }
+.ts.pal-mint [stroke="#6808C3" i], .ts.pal-mint [stroke="#820AF4" i] { stroke: #2F8F6B; }
+.ts.pal-mustard [fill="#B46CF8" i], .ts.pal-mustard [fill="#9B3BF6" i], .ts.pal-mustard [fill="#CD9DFA" i] { fill: #FFD55F; }
+.ts.pal-mustard [fill="#6808C3" i], .ts.pal-mustard [fill="#820AF4" i] { fill: #997921; }
+.ts.pal-mustard [stroke="#B46CF8" i], .ts.pal-mustard [stroke="#9B3BF6" i], .ts.pal-mustard [stroke="#CD9DFA" i] { stroke: #FFD55F; }
+.ts.pal-mustard [stroke="#6808C3" i], .ts.pal-mustard [stroke="#820AF4" i] { stroke: #997921; }
+.ts.pal-blueberry [fill="#B46CF8" i], .ts.pal-blueberry [fill="#9B3BF6" i], .ts.pal-blueberry [fill="#CD9DFA" i] { fill: #34BFFD; }
+.ts.pal-blueberry [fill="#6808C3" i], .ts.pal-blueberry [fill="#820AF4" i] { fill: #016997; }
+.ts.pal-blueberry [stroke="#B46CF8" i], .ts.pal-blueberry [stroke="#9B3BF6" i], .ts.pal-blueberry [stroke="#CD9DFA" i] { stroke: #34BFFD; }
+.ts.pal-blueberry [stroke="#6808C3" i], .ts.pal-blueberry [stroke="#820AF4" i] { stroke: #016997; }
+.ts.pal-salmon [stop-color="#B46CF8" i], .ts.pal-salmon [stop-color="#9B3BF6" i] { stop-color: #FF898C; }
+.ts.pal-salmon [stop-color="#6808C3" i], .ts.pal-salmon [stop-color="#820AF4" i] { stop-color: #CC5659; }
+.ts.pal-mint [stop-color="#B46CF8" i], .ts.pal-mint [stop-color="#9B3BF6" i] { stop-color: #A5E6C4; }
+.ts.pal-mint [stop-color="#6808C3" i], .ts.pal-mint [stop-color="#820AF4" i] { stop-color: #2F8F6B; }
+.ts.pal-mustard [stop-color="#B46CF8" i], .ts.pal-mustard [stop-color="#9B3BF6" i] { stop-color: #FFD55F; }
+.ts.pal-mustard [stop-color="#6808C3" i], .ts.pal-mustard [stop-color="#820AF4" i] { stop-color: #997921; }
+.ts.pal-blueberry [stop-color="#B46CF8" i], .ts.pal-blueberry [stop-color="#9B3BF6" i] { stop-color: #34BFFD; }
+.ts.pal-blueberry [stop-color="#6808C3" i], .ts.pal-blueberry [stop-color="#820AF4" i] { stop-color: #016997; }
+@keyframes ts-mo-box { 0%, 14% { opacity: 0; transform: scale(1.18); } 36%, 90% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.18); } }
+.ts .ts-mo-box { transform-box: fill-box; transform-origin: center; animation: ts-mo-box 4.5s cubic-bezier(.2,.7,.2,1) infinite; }
+@media (prefers-reduced-motion: reduce) { .ts .ts-mo-box { animation: none; } }
+
+/* a technical frame on every guidelines board: corner ticks, and a mono spine label that counts the boards */
+.ts.ts-set { counter-reset: bd; }
+.ts.ts-set > .grp > div, .ts.ts-set > div:not(.grp):not(.brk) { counter-increment: bd; }
+.ts.ts-set > .grp > div::before, .ts.ts-set > div:not(.grp):not(.brk)::before {
+  content: ""; position: absolute; inset: 14px; z-index: 6; pointer-events: none; mix-blend-mode: difference; opacity: 0.5;
+  background:
+    linear-gradient(#fff, #fff) left top / 14px 1px no-repeat, linear-gradient(#fff, #fff) left top / 1px 14px no-repeat,
+    linear-gradient(#fff, #fff) right top / 14px 1px no-repeat, linear-gradient(#fff, #fff) right top / 1px 14px no-repeat,
+    linear-gradient(#fff, #fff) left bottom / 14px 1px no-repeat, linear-gradient(#fff, #fff) left bottom / 1px 14px no-repeat,
+    linear-gradient(#fff, #fff) right bottom / 14px 1px no-repeat, linear-gradient(#fff, #fff) right bottom / 1px 14px no-repeat;
+}
+.ts.ts-set > .grp > div::after, .ts.ts-set > div:not(.grp):not(.brk)::after {
+  content: "TEMPO / " var(--set, "LOGO") " / " counter(bd, decimal-leading-zero);
+  position: absolute; left: 34px; bottom: 50%; z-index: 6; pointer-events: none;
+  writing-mode: vertical-rl; transform: translateY(50%) rotate(180deg);
+  font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.14em; white-space: nowrap;
+  color: #fff; mix-blend-mode: difference; opacity: 0.55;
+}

@@ -48,12 +48,12 @@ export function IconRow({ id, draw, fg, style, lockup }: { id: BoldId; draw: Dra
 }
 
 /** The short heading every page shares: number, name, one line, the reason to choose it, and one small note. The layout around it differs per page. */
-export function Head({ n, name, line, why, note, dark = true, align = "left", style }: { n: number; name: string; line: string; why: string; note: string; dark?: boolean; align?: "left" | "center"; style?: CSSProperties }) {
+export function Head({ n, total = 5, name, line, why, note, dark = true, align = "left", style }: { n: number; total?: number; name: string; line: string; why: string; note: string; dark?: boolean; align?: "left" | "center"; style?: CSSProperties }) {
   const soft = dark ? "#9A9A9A" : "#565656";
   return (
     <div style={{ textAlign: align, ...style }}>
       <div className="label" style={{ color: "#787878" }}>
-        {n} / 5
+        {n} / {total}
       </div>
       <div style={{ fontSize: 100, letterSpacing: "-0.06em", lineHeight: 0.9, fontWeight: 460, marginTop: 12 }}>{name}</div>
       <p className="serif" style={{ fontSize: 26, lineHeight: 1.2, marginTop: 18 }}>
