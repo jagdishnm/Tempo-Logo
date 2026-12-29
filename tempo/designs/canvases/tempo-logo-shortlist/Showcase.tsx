@@ -6,6 +6,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Wordmark } from "./brand";
 import { PAL, recolour } from "./palette";
 import { Bare, ELEMENTS, MerchPhoto, type SetProps } from "./Sets";
+import { AllegroArt } from "./shared";
 import cBag from "./merch/c-bag.jpg";
 import cBottle from "./merch/c-bottle.jpg";
 import cCap from "./merch/c-cap.jpg";
@@ -91,7 +92,21 @@ const light = (hex: string) => {
   return ((n >> 16) & 255) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114 > 150;
 };
 
-export function showcase(p: SetProps, field: string, accent: string, deep = "#6808C3"): ReactNode[] {
+export function showcase(p0: SetProps, field: string, accent: string, deep = "#6808C3"): ReactNode[] {
+  // Allegro's one-colour mark turns grey on dark objects, so on dark grounds it is shown in full colour instead.
+  // `mono` stays the one-colour drawing, for anything printed in a single ink.
+  const mono = p0.mark;
+  const p: SetProps =
+    p0.n === 7
+      ? {
+          ...p0,
+          mark: (
+            <svg width="40" height="40" viewBox="0 0 100 100" style={{ display: "block" }}>
+              <AllegroArt />
+            </svg>
+          ),
+        }
+      : p0;
   const i = Math.max(0, ORDER.indexOf(p.n));
   const plan = PLAN[p.n] ?? PLAN[16];
   const fall = SC.bag;
@@ -124,7 +139,7 @@ export function showcase(p: SetProps, field: string, accent: string, deep = "#68
     <div style={{ width: W, height: 220, background: stripDark ? INK : accent, display: "flex", alignItems: "center", justifyContent: "space-around", padding: "0 30px" }}>
       {Array.from({ length: 6 }, (_, k) => (
         <Bare key={k} size={150} filter={stripDark ? undefined : one}>
-          {p.mark}
+          {stripDark ? p.mark : mono}
         </Bare>
       ))}
     </div>
@@ -197,7 +212,7 @@ export function showcase(p: SetProps, field: string, accent: string, deep = "#68
       {Array.from({ length: 12 }, (_, k) => (
         <div key={k} style={{ opacity: k % 2 ? 0.28 : 1 }}>
           <Bare size={72} filter={one}>
-            {p.mark}
+            {mono}
           </Bare>
         </div>
       ))}
@@ -240,7 +255,7 @@ export function showcase(p: SetProps, field: string, accent: string, deep = "#68
     <div key="a" style={{ position: "relative", width: pw, height: H, background: "#FFFFFF", color: INK, overflow: "hidden", flex: "none" }}>
       <div style={{ position: "absolute", left: -110, top: -70, opacity: 0.07 }}>
         <Bare size={780} filter={one}>
-          {p.mark}
+          {mono}
         </Bare>
       </div>
       <div style={{ position: "absolute", left: 56, top: 56, width: pw - 112, fontSize: 44, lineHeight: 1.12, fontWeight: 500, letterSpacing: "-0.03em" }}>{p.line}</div>
@@ -326,7 +341,7 @@ export function showcase(p: SetProps, field: string, accent: string, deep = "#68
       </svg>
       <div style={{ position: "absolute", left: bx, top: by }}>
         <Bare size={180} filter={one}>
-          {p.mark}
+          {mono}
         </Bare>
       </div>
       {[0, 90, 180].flatMap((dx) =>
@@ -349,7 +364,7 @@ export function showcase(p: SetProps, field: string, accent: string, deep = "#68
         </div>
         <div style={{ position: "absolute", right: 26, bottom: 26 }}>
           <Bare size={92} filter={one}>
-            {p.mark}
+            {mono}
           </Bare>
         </div>
       </div>
@@ -415,7 +430,7 @@ export function showcase(p: SetProps, field: string, accent: string, deep = "#68
       </div>
       <div style={{ position: "absolute", right: 40, top: 36 }}>
         <Bare size={46} filter={fg === INK ? one : undefined}>
-          {p.mark}
+          {fg === INK ? mono : p.mark}
         </Bare>
       </div>
       <div style={{ position: "absolute", left: 40, bottom: 36, color: fg, fontSize: 15, lineHeight: 1.4, opacity: 0.8 }}>tempo.new</div>
@@ -483,7 +498,7 @@ export function showcase(p: SetProps, field: string, accent: string, deep = "#68
         </div>
         <div style={{ position: "absolute", left: -60, top: 210, opacity: 0.08 }}>
           <Bare size={640} filter={white1}>
-            {p.mark}
+            {mono}
           </Bare>
         </div>
         {info(false)}
@@ -555,7 +570,7 @@ export function showcase(p: SetProps, field: string, accent: string, deep = "#68
         <div style={{ position: "absolute", left: 60 + PW + 40, top: 380, width: PW, height: PH, background: accent, overflow: "hidden" }}>
           <div style={{ position: "absolute", left: (PW - 220) / 2, top: 70 }}>
             <Bare size={220} filter={one}>
-              {p.mark}
+              {mono}
             </Bare>
           </div>
           <div style={{ position: "absolute", left: 30, bottom: 30 }}>
@@ -872,11 +887,11 @@ export function showcase(p: SetProps, field: string, accent: string, deep = "#68
 
   // 14 · the key visual: the option's own mood photograph with the logo on it, composed differently for each option
   const world = WORLD[p.n] ?? WORLD[16];
-  const photo = (style?: CSSProperties) => <img src={world.kv} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", ...style }} />;
+  const photo = (style?: CSSProperties) => <img src={world.kv} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: p.n === 7 ? "hue-rotate(12deg) saturate(1.1)" : undefined, ...style }} />;
   const lockW = (hgt: number) => (
     <div style={{ display: "flex", alignItems: "center", gap: hgt * 0.28 }}>
       <Bare size={hgt} filter={white1}>
-        {p.mark}
+        {mono}
       </Bare>
       <Wordmark h={hgt * 0.66} fg="#FFFFFF" />
     </div>
@@ -895,7 +910,7 @@ export function showcase(p: SetProps, field: string, accent: string, deep = "#68
         <div style={{ position: "absolute", left: 70, top: 64, width: 760, fontSize: 92, lineHeight: 0.98, fontWeight: 460, letterSpacing: "-0.05em" }}>{TAG[p.n]}</div>
         <div style={{ position: "absolute", right: -70, bottom: -150, opacity: 0.92 }}>
           <Bare size={760} filter={white1}>
-            {p.mark}
+            {mono}
           </Bare>
         </div>
         <div style={{ position: "absolute", left: 70, bottom: 60 }}>
@@ -919,7 +934,7 @@ export function showcase(p: SetProps, field: string, accent: string, deep = "#68
         </div>
         <div style={{ position: "relative", width: 600, height: H, display: "grid", justifyItems: "center", alignContent: "center", gap: 40 }}>
           <Bare size={300} filter={one}>
-            {p.mark}
+            {mono}
           </Bare>
           <Wordmark h={84} fg={INK} />
         </div>
@@ -937,22 +952,23 @@ export function showcase(p: SetProps, field: string, accent: string, deep = "#68
 
   // 15 · two products in the option's own colour, printed in one colour
   const [m1, m2] = world.items;
+  const warm: CSSProperties | undefined = p.n === 7 ? { filter: "hue-rotate(16deg) saturate(1.25)" } : undefined;
   const tagAt = (text: string, style: CSSProperties) => <div style={{ position: "absolute", fontSize: 20, color: INK, background: "rgba(255,255,255,.82)", borderRadius: 30, padding: "6px 16px", ...style }}>{text}</div>;
   const cmerchBoard =
     i % 3 === 0 ? (
       <div key="cmerch" style={{ ...board, background: field, display: "flex" }}>
-        <Crop scene={m1} w={W / 2} h={H} mark={p.mark} ink={one} />
-        <Crop scene={m2} w={W / 2} h={H} mark={p.mark} ink={one} />
+        <Crop scene={m1} w={W / 2} h={H} mark={mono} ink={one} style={warm} />
+        <Crop scene={m2} w={W / 2} h={H} mark={mono} ink={one} style={warm} />
         {tagAt(m1.name, { left: 40, bottom: 40 })}
         {tagAt(m2.name, { left: W / 2 + 40, bottom: 40 })}
       </div>
     ) : i % 3 === 1 ? (
       <div key="cmerch" style={{ ...board, background: field, display: "flex", flexDirection: flip ? "row-reverse" : "row" }}>
-        <Crop scene={m1} w={1000} h={H} mark={p.mark} ink={one} />
+        <Crop scene={m1} w={1000} h={H} mark={mono} ink={one} style={warm} />
         <div style={{ position: "relative", width: 600, height: H, background: accent, display: "grid", alignContent: "space-between", padding: 40 }}>
           <div style={{ fontSize: 22, color: INK }}>{p.name}, in {(PAL[p.n]?.accentName ?? "colour").toLowerCase()}</div>
           <div style={{ width: 520, height: 520, overflow: "hidden", borderRadius: 12 }}>
-            <Crop scene={m2} w={520} h={520} mark={p.mark} ink={one} />
+            <Crop scene={m2} w={520} h={520} mark={mono} ink={one} style={warm} />
           </div>
           <div style={{ fontSize: 20, color: INK, opacity: 0.75 }}>
             {m1.name} and {m2.name.toLowerCase()}
@@ -962,8 +978,8 @@ export function showcase(p: SetProps, field: string, accent: string, deep = "#68
     ) : (
       <div key="cmerch" style={{ ...board, background: field, color: CREAM }}>
         <div style={{ position: "absolute", left: 60, top: 60, display: "flex", gap: 30 }}>
-          <Crop scene={m1} w={725} h={760} mark={p.mark} ink={one} />
-          <Crop scene={m2} w={725} h={760} mark={p.mark} ink={one} />
+          <Crop scene={m1} w={725} h={760} mark={mono} ink={one} style={warm} />
+          <Crop scene={m2} w={725} h={760} mark={mono} ink={one} style={warm} />
         </div>
         <div style={{ position: "absolute", left: 60, bottom: 62, fontSize: 28, letterSpacing: "-0.02em" }}>
           {m1.name} and {m2.name.toLowerCase()}
@@ -1236,12 +1252,12 @@ export function showcase(p: SetProps, field: string, accent: string, deep = "#68
                     {fgN} {cm("on")} {bgN}
                   </span>
                   <span style={{ textAlign: "right" }}>{r.toFixed(1)} : 1</span>
-                  <span style={{ textAlign: "right", color: r >= 4.5 ? accent : dim }}>{r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA+" : "fail"}</span>
+                  <span style={{ textAlign: "right", color: r >= 4.5 ? accent : dim }}>{r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA large" : "fail"}</span>
                 </div>
               );
             })}
           </div>,
-          "AA+ = large text only",
+          "AA large = large text only",
           "computed",
         )}
       </div>

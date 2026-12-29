@@ -8,6 +8,7 @@
 // A set is a sequence of six directions, one per board, and every option has its own sequence (see BestSet.tsx).
 import { createContext, type CSSProperties, type ReactNode } from "react";
 import { Wordmark } from "./brand";
+import { AllegroArt } from "./shared";
 import { Bare, ELEMENTS, MerchPhoto, photosFor, type SetProps } from "./Sets";
 import { OriginBoard } from "./Origin";
 import { recolour } from "./palette";
@@ -47,7 +48,13 @@ function make(p: SetProps, field: string, accent: string) {
   const lockD = (h: number, filter?: string, color = CREAM) => (
     <div style={{ ...row, gap: h * 0.26 }}>
       <Bare size={h} filter={filter}>
-        {mark}
+        {filter || p.n !== 7 ? (
+          mark
+        ) : (
+          <svg width="40" height="40" viewBox="0 0 100 100" style={{ display: "block" }}>
+            <AllegroArt />
+          </svg>
+        )}
       </Bare>
       <Wordmark h={h * 0.64} fg={color} />
     </div>

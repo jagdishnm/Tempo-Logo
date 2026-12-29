@@ -47,10 +47,10 @@
 @media (prefers-reduced-motion: reduce) { .ts .ts-mo-eye, .ts .ts-mo-drift { animation: none; } }
 
 /* the five best options: each recolours the lavender in its mark to its own palette */
-.ts.pal-salmon [fill="#B46CF8" i], .ts.pal-salmon [fill="#9B3BF6" i], .ts.pal-salmon [fill="#CD9DFA" i] { fill: #FF898C; }
-.ts.pal-salmon [fill="#6808C3" i], .ts.pal-salmon [fill="#820AF4" i] { fill: #CC5659; }
-.ts.pal-salmon [stroke="#B46CF8" i], .ts.pal-salmon [stroke="#9B3BF6" i], .ts.pal-salmon [stroke="#CD9DFA" i] { stroke: #FF898C; }
-.ts.pal-salmon [stroke="#6808C3" i], .ts.pal-salmon [stroke="#820AF4" i] { stroke: #CC5659; }
+.ts.pal-salmon [fill="#B46CF8" i], .ts.pal-salmon [fill="#9B3BF6" i], .ts.pal-salmon [fill="#CD9DFA" i] { fill: #FF7A45; }
+.ts.pal-salmon [fill="#6808C3" i], .ts.pal-salmon [fill="#820AF4" i] { fill: #C9481A; }
+.ts.pal-salmon [stroke="#B46CF8" i], .ts.pal-salmon [stroke="#9B3BF6" i], .ts.pal-salmon [stroke="#CD9DFA" i] { stroke: #FF7A45; }
+.ts.pal-salmon [stroke="#6808C3" i], .ts.pal-salmon [stroke="#820AF4" i] { stroke: #C9481A; }
 .ts.pal-mint [fill="#B46CF8" i], .ts.pal-mint [fill="#9B3BF6" i], .ts.pal-mint [fill="#CD9DFA" i] { fill: #A5E6C4; }
 .ts.pal-mint [fill="#6808C3" i], .ts.pal-mint [fill="#820AF4" i] { fill: #2F8F6B; }
 .ts.pal-mint [stroke="#B46CF8" i], .ts.pal-mint [stroke="#9B3BF6" i], .ts.pal-mint [stroke="#CD9DFA" i] { stroke: #A5E6C4; }
@@ -63,8 +63,8 @@
 .ts.pal-blueberry [fill="#6808C3" i], .ts.pal-blueberry [fill="#820AF4" i] { fill: #016997; }
 .ts.pal-blueberry [stroke="#B46CF8" i], .ts.pal-blueberry [stroke="#9B3BF6" i], .ts.pal-blueberry [stroke="#CD9DFA" i] { stroke: #34BFFD; }
 .ts.pal-blueberry [stroke="#6808C3" i], .ts.pal-blueberry [stroke="#820AF4" i] { stroke: #016997; }
-.ts.pal-salmon [stop-color="#B46CF8" i], .ts.pal-salmon [stop-color="#9B3BF6" i] { stop-color: #FF898C; }
-.ts.pal-salmon [stop-color="#6808C3" i], .ts.pal-salmon [stop-color="#820AF4" i] { stop-color: #CC5659; }
+.ts.pal-salmon [stop-color="#B46CF8" i], .ts.pal-salmon [stop-color="#9B3BF6" i] { stop-color: #FF7A45; }
+.ts.pal-salmon [stop-color="#6808C3" i], .ts.pal-salmon [stop-color="#820AF4" i] { stop-color: #C9481A; }
 .ts.pal-mint [stop-color="#B46CF8" i], .ts.pal-mint [stop-color="#9B3BF6" i] { stop-color: #A5E6C4; }
 .ts.pal-mint [stop-color="#6808C3" i], .ts.pal-mint [stop-color="#820AF4" i] { stop-color: #2F8F6B; }
 .ts.pal-mustard [stop-color="#B46CF8" i], .ts.pal-mustard [stop-color="#9B3BF6" i] { stop-color: #FFD55F; }

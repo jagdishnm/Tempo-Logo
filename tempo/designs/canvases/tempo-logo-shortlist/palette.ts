@@ -3,7 +3,7 @@
 export type Pal = { cls: string; field: string; accent: string; deep: string; accentName: string; deepName: string };
 export const PAL: Record<number, Pal> = {
   16: { cls: "pal-lavender", field: "#321D43", accent: "#B46CF8", deep: "#6808C3", accentName: "Lavender", deepName: "Deep lavender" },
-  7: { cls: "pal-salmon", field: "#3A1216", accent: "#FF898C", deep: "#CC5659", accentName: "Salmon", deepName: "Deep salmon" },
+  7: { cls: "pal-salmon", field: "#1C120E", accent: "#FF7A45", deep: "#C9481A", accentName: "Ember", deepName: "Deep ember" },
   12: { cls: "pal-mint", field: "#0F2A20", accent: "#A5E6C4", deep: "#2F8F6B", accentName: "Mint", deepName: "Deep mint" },
   11: { cls: "pal-mustard", field: "#2B2408", accent: "#FFD55F", deep: "#997921", accentName: "Mustard", deepName: "Deep mustard" },
   14: { cls: "pal-blueberry", field: "#06263A", accent: "#34BFFD", deep: "#016997", accentName: "Blueberry", deepName: "Deep blueberry" },
