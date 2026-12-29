@@ -29,91 +29,91 @@ export default function TempoLogoGuidelinesCanvas() {
         id="GuidePrompt"
         name="08 · Prompt"
         component={GuidePrompt2}
-        layout={{ x: 5300, y: 15600 }}
+        layout={{ x: 6000, y: 19400 }}
       />
       <Storyboard
         id="GuideHorizon"
         name="01 · Horizon"
         component={GuideHorizon2}
-        layout={{ x: 0, y: 12600 }}
+        layout={{ x: 0, y: 15600 }}
       />
       <Storyboard
         id="GuideFuse"
         name="02 · Fuse"
         component={GuideFuse2}
-        layout={{ x: 5300, y: 12600 }}
+        layout={{ x: 6000, y: 15600 }}
       />
       <Storyboard
         id="GuidePulse"
         name="03 · Pulse"
         component={GuidePulse2}
-        layout={{ x: 10600, y: 12600 }}
+        layout={{ x: 12000, y: 15600 }}
       />
       <Storyboard
         id="GuideCurve"
         name="04 · The Curve"
         component={GuideCurve2}
-        layout={{ x: 0, y: 14100 }}
+        layout={{ x: 0, y: 17500 }}
       />
       <Storyboard
         id="GuideKit"
         name="05 · The Kit"
         component={GuideKit2}
-        layout={{ x: 5300, y: 14100 }}
+        layout={{ x: 6000, y: 17500 }}
       />
       <Storyboard
         id="GuideAllegro"
         name="Best 2 · Allegro"
         component={GuideAllegro2}
-        layout={{ x: 0, y: 2400 }}
+        layout={{ x: 0, y: 3000 }}
       />
       <Storyboard
         id="GuideBeats"
         name="06 · Beats"
         component={GuideBeats2}
-        layout={{ x: 10600, y: 14100 }}
+        layout={{ x: 12000, y: 17500 }}
       />
       <Storyboard
         id="GuideWink"
         name="07 · Wink"
         component={GuideWink2}
-        layout={{ x: 0, y: 15600 }}
+        layout={{ x: 0, y: 19400 }}
       />
       <Storyboard
         id="GuideBuddy"
         name="10 · Buddy"
         component={GuideBuddy2}
-        layout={{ x: 0, y: 17100 }}
+        layout={{ x: 0, y: 21300 }}
       />
       <Storyboard
         id="GuideSelect"
         name="Best 4 · Select"
         component={GuideSelect2}
-        layout={{ x: 0, y: 7200 }}
+        layout={{ x: 0, y: 9000 }}
       />
       <Storyboard
         id="GuideFlow"
         name="Best 3 · Flow"
         component={GuideFlow2}
-        layout={{ x: 0, y: 4800 }}
+        layout={{ x: 0, y: 6000 }}
       />
       <Storyboard
         id="GuideSpark"
         name="09 · Spark"
         component={GuideSpark2}
-        layout={{ x: 10600, y: 15600 }}
+        layout={{ x: 12000, y: 19400 }}
       />
       <Storyboard
         id="GuideMerge"
         name="Best 5 · Merge"
         component={GuideMerge2}
-        layout={{ x: 0, y: 9600 }}
+        layout={{ x: 0, y: 12000 }}
       />
       <Storyboard
         id="GuideSplit"
         name="11 · Split"
         component={GuideSplit2}
-        layout={{ x: 5300, y: 17100 }}
+        layout={{ x: 6000, y: 21300 }}
       />
       <Storyboard
         id="GuideWorkspace"
@@ -125,19 +125,19 @@ export default function TempoLogoGuidelinesCanvas() {
         id="GuideTabs"
         name="12 · Tabs"
         component={GuideTabs2}
-        layout={{ x: 10600, y: 17100 }}
+        layout={{ x: 12000, y: 21300 }}
       />
       <Storyboard
         id="GuideRender"
         name="13 · Render"
         component={GuideRender2}
-        layout={{ x: 0, y: 18600 }}
+        layout={{ x: 0, y: 23200 }}
       />
       <Storyboard
         id="GuideSource"
         name="14 · Source"
         component={GuideSource2}
-        layout={{ x: 5300, y: 18600 }}
+        layout={{ x: 6000, y: 23200 }}
       />
       <Storyboard
         id="LabelGuideBuddy"
@@ -147,7 +147,7 @@ export default function TempoLogoGuidelinesCanvas() {
       <Storyboard
         id="LabelGuideHorizon"
         component={LabelGuideHorizon}
-        layout={{ x: -736, y: 12600 }}
+        layout={{ x: -736, y: 15600 }}
       />
     </Canvas>
   );

@@ -892,7 +892,7 @@ export function LookSet({ p, seq, field, accent, deep = "#6808C3", cls = "" }: {
           {i === 3 && proportion(p, accent, seq[3] ?? "A", field)}
         </div>
       ))}
-      <div className="brk" style={{ flexBasis: "100%", height: 0 }} />
+      <div className="brk" style={{ flexBasis: "100%", height: 120 }} />
       {showcase(p, field, accent, deep)}
     </div>
   );
