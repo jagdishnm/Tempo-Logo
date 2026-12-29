@@ -67,7 +67,7 @@ export default function LabelGuideBuddy() {
           lineHeight: "48px",
         }}
       >
-        {"The five chosen options, in rank order: Workspace, Allegro, Flow, Select, Merge. Each is two rows. Top row: the guidelines. Bottom row: the logo in use."}
+        {"The five chosen options, in rank order: Workspace, Allegro, Flow, Select, Merge. Each is two even rows, read left to right: the guidelines first, then the logo in use."}
       </span>
     </p>
   );

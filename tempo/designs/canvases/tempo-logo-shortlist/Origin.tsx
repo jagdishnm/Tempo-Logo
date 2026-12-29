@@ -2,6 +2,7 @@
 // and then the mark. Every exploration has its own drawing and its own arrangement (a sum, a sequence, a stack,
 // a scene with a callout), so no two boards explain themselves the same way.
 import type { CSSProperties, ReactNode } from "react";
+import { DockStrip } from "./Dock";
 import type { SetProps } from "./Sets";
 
 const INK = "#0E0E0E";
@@ -39,6 +40,9 @@ export function OriginBoard({ p, w, h, bg, fg, dark }: { p: SetProps; w: number;
         <div style={{ width: SW, height: SH, transform: `scale(${k})`, transformOrigin: "0 0" }}>{made.node}</div>
       </div>
       <div style={{ position: "absolute", left: 64, bottom: 40, opacity: 0.6, fontFamily: '"JetBrains Mono", ui-monospace, monospace', fontSize: 13, fontWeight: 500, letterSpacing: "0.08em", textTransform: "uppercase" }}>Tempo logo guidelines</div>
+      <div style={{ position: "absolute", right: 64, bottom: 30 }}>
+        <DockStrip icon={p.icon} size={46} dark={dark} />
+      </div>
     </div>
   );
 }

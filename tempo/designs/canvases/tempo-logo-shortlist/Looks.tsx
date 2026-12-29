@@ -890,17 +890,29 @@ function proportion(p: SetProps, accent: string, look: Look, field: string): Rea
 /** A full set: the cover, the option's own signature board, then five boards, each in the direction named for it. */
 export function LookSet({ p, seq, field, accent, deep = "#6808C3", cls = "" }: { p: SetProps; seq: Look[]; field: string; accent: string; deep?: string; cls?: string }) {
   const builders = make(p, field, accent);
+  // every board of the set, in order; then split into two even rows
+  const all: ReactNode[] = [];
+  builders.slice(0, 5).forEach((b, i) => {
+    all.push(b(seq[i] ?? "A"));
+    if (i === 0) all.push(signature(p, accent, deep));
+    if (i === 3) all.push(proportion(p, accent, seq[3] ?? "A", field));
+  });
+  all.push(...showcase(p, field, accent, deep));
+  const boards = all.filter(Boolean);
+  const top = Math.ceil(boards.length / 2);
   return (
-    <div className={`ts ts-set ${cls}`} style={{ display: "flex", flexWrap: "wrap", gap: 40, width: 7 * W + 6 * 40, ["--set" as string]: `"${p.name.toUpperCase()}"` }}>
-      {builders.slice(0, 5).map((b, i) => (
+    <div className={`ts ts-set ${cls}`} style={{ display: "flex", flexWrap: "wrap", gap: 40, width: top * W + (top - 1) * 40, ["--set" as string]: `"${p.name.toUpperCase()}"` }}>
+      {boards.slice(0, top).map((b, i) => (
         <div key={i} className="grp" style={{ display: "contents" }}>
-          {b(seq[i] ?? "A")}
-          {i === 0 && signature(p, accent, deep)}
-          {i === 3 && proportion(p, accent, seq[3] ?? "A", field)}
+          {b}
         </div>
       ))}
       <div className="brk" style={{ flexBasis: "100%", height: 120 }} />
-      {showcase(p, field, accent, deep)}
+      {boards.slice(top).map((b, i) => (
+        <div key={`b${i}`} className="grp" style={{ display: "contents" }}>
+          {b}
+        </div>
+      ))}
     </div>
   );
 }

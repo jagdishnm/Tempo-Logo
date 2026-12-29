@@ -4,6 +4,7 @@
 // construction, a profile picture) laid out as a grid of tiles.
 import type { CSSProperties, ReactNode } from "react";
 import { Wordmark } from "./brand";
+import { DockStrip } from "./Dock";
 import { PAL, recolour } from "./palette";
 import { Bare, ELEMENTS, MerchPhoto, type SetProps } from "./Sets";
 import { AllegroArt } from "./shared";
@@ -62,14 +63,14 @@ const WORLD: Record<number, { kv: string; items: [Scene, Scene] }> = {
   11: { kv: kvMustard, items: [{ name: "Mug", src: cMug, at: [500, 540, 190], dark: false }, { name: "Paper bag", src: cBag, at: [514, 580, 220], dark: false }] },
   14: { kv: kvBlue, items: [{ name: "T-shirt", src: cTee, at: [512, 520, 200], dark: false }, { name: "Keycap", src: cKeyBlue, at: [512, 512, 170], dark: false }] },
 };
-type Kind = "kv" | "cmerch" | "hero" | "use" | "system" | "triptych" | "screen" | "cards" | "books" | "envelope" | "posters" | "banner" | "motion" | "patterns" | "voice" | "tokens";
+type Kind = "kv" | "cmerch" | "hero" | "use" | "system" | "triptych" | "screen" | "cards" | "books" | "envelope" | "posters" | "banner" | "motion" | "patterns" | "voice" | "tokens" | "dock";
 // Every set has its own three boards, in its own order, and its own photographs; no photograph is used more than twice.
 const PLAN: Record<number, { boards: Kind[]; hero?: Scene; use?: [Scene, Scene]; system?: Scene; triptych?: Scene; screen?: Scene; posters?: Scene; banner?: Scene }> = {
-  16: { boards: ["kv", "hero", "cmerch", "cards", "voice", "tokens", "motion"], hero: SC.bag },
-  7: { boards: ["kv", "cmerch", "use", "books", "voice", "tokens", "motion"], use: [SC.card, SC.tee] },
-  12: { boards: ["kv", "envelope", "triptych", "cmerch", "voice", "tokens", "motion"], triptych: SC.tote },
-  11: { boards: ["kv", "screen", "cmerch", "posters", "voice", "tokens", "motion"], screen: SC.laptop, posters: SC.poster },
-  14: { boards: ["kv", "system", "banner", "cmerch", "voice", "tokens", "motion"], system: SC.notebook, banner: SC.cup },
+  16: { boards: ["kv", "dock", "hero", "cmerch", "cards", "voice", "tokens", "motion"], hero: SC.bag },
+  7: { boards: ["kv", "dock", "cmerch", "use", "books", "voice", "tokens", "motion"], use: [SC.card, SC.tee] },
+  12: { boards: ["kv", "dock", "envelope", "triptych", "cmerch", "voice", "tokens", "motion"], triptych: SC.tote },
+  11: { boards: ["kv", "dock", "screen", "cmerch", "posters", "voice", "tokens", "motion"], screen: SC.laptop, posters: SC.poster },
+  14: { boards: ["kv", "dock", "system", "banner", "cmerch", "voice", "tokens", "motion"], system: SC.notebook, banner: SC.cup },
 };
 const ORDER = [16, 7, 12, 11, 14];
 
@@ -1326,6 +1327,27 @@ export function showcase(p0: SetProps, field: string, accent: string, deep = "#6
     );
   }
 
-  const all: Record<Kind, ReactNode> = { hero, use, system, triptych, screen, cards: cardsBoard, books: booksBoard, envelope: envelopeBoard, posters: posterBoard, banner: bannerBoard, motion: motionBoard, patterns: patternsBoard, voice: voiceBoard, kv: kvBoard, cmerch: cmerchBoard, tokens: tokensBoard };
+  // 17 · the app icon in the macOS dock, on the option's own photograph as the desktop
+  const dockBoard = (
+    <div key="dock" style={{ ...board, background: field, color: "#FFFFFF" }}>
+      {photo({ filter: `${p.n === 7 ? "hue-rotate(12deg) " : ""}blur(${i % 2 ? 0 : 6}px) brightness(${i % 2 ? 0.8 : 0.9})`, transform: "scale(1.06)" })}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 44, background: "rgba(0,0,0,.28)", display: "flex", alignItems: "center", gap: 26, padding: "0 26px", fontSize: 17 }}>
+        <span style={{ fontWeight: 700 }}>Tempo</span>
+        {["File", "Edit", "View", "Window", "Help"].map((m) => (
+          <span key={m} style={{ opacity: 0.9 }}>
+            {m}
+          </span>
+        ))}
+        <span style={{ marginLeft: "auto", fontFamily: MONO, fontSize: 15, opacity: 0.9 }}>09:41</span>
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 46, display: "grid", justifyItems: "center" }}>
+        <DockStrip icon={p.icon} size={i % 2 ? 92 : 84} dark />
+      </div>
+      <div style={{ position: "absolute", left: 70, top: 96, fontFamily: MONO, fontSize: 14, letterSpacing: "0.08em", textTransform: "uppercase", opacity: 0.8 }}>In the dock</div>
+      <div style={{ position: "absolute", right: 70, top: 96, fontFamily: MONO, fontSize: 14, letterSpacing: "0.08em", textTransform: "uppercase", opacity: 0.7 }}>{p.name}</div>
+    </div>
+  );
+
+  const all: Record<Kind, ReactNode> = { hero, use, system, triptych, screen, cards: cardsBoard, books: booksBoard, envelope: envelopeBoard, posters: posterBoard, banner: bannerBoard, motion: motionBoard, patterns: patternsBoard, voice: voiceBoard, kv: kvBoard, cmerch: cmerchBoard, tokens: tokensBoard, dock: dockBoard };
   return plan.boards.map((k) => all[k]);
 }
